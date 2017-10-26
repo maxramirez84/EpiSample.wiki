@@ -190,4 +190,7 @@ configurate the Collect view:
   - **GPS Accuracy Thresholds:** You can define here the worst accuracy that
   points may have. If this parameter is defined to 10 meters, during the
   collection process if some GPS point has a worse accuracy (ex. 20 meters), the Collect module will warn about it, and *if the enumerator records the point
-  anyway, it will be stored as Invalid*.  
+  anyway, it will be stored as Invalid*.
+
+<p align="center"><img width="300" alt="Collect Module Invalid Point" src="https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/episample_collect_gps_invalid.png?raw=true" /></p>
+
