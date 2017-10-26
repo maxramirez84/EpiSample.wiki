@@ -122,7 +122,7 @@ different Android devices by using Wi-Fi Direct technology. Therefore, the
 EpiSample App may be configured as the team leader device or as an enumerator
 device (In the configuration section in this page will be shown how to do this).
 
-(((Imagen_EpiSample_WiFi_Direct_Communication)))
+![EpiSample Wi-Fi Direct Communication](https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/episample_wifi_direct_communitation.png?raw=true)
 
 Therefore, it is useful to rename Android devices in order to identify them
 during this communication. For renaming the Android devices just follow the next
