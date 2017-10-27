@@ -179,18 +179,63 @@ option button). This should bring up a list of items including Admin Settings.
 Click on Admin Settings.
 2. Click on Place Name List and then on the Load button.
 
-### Task 4: Configure Collect Module
+### Task 4: Configure Collect module
 The fourth task is to setup the Collect Module settings:
 1. Tap the option button from the home view (either the hardware button or the
 three dots in the upper-right corner, if the device doesn't have a hardware
 option button). This should bring up a list of items including Admin Settings.
 Click on Admin Settings.
-2. Scroll down until the collect module settings. In this section you may
+2. Scroll down until the Collect Module Setting section. In this section you may
 configurate the Collect view:
   - **GPS Accuracy Thresholds:** You can define here the worst accuracy that
   points may have. If this parameter is defined to 10 meters, during the
   collection process if some GPS point has a worse accuracy (ex. 20 meters), the Collect module will warn about it, and *if the enumerator records the point
-  anyway, it will be stored as Invalid*.
-
+  anyway, it will be stored as Invalid*.  
 <p align="center"><img width="300" alt="Collect Module Invalid Point" src="https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/episample_collect_gps_invalid.png?raw=true" /></p>
 
+  - **Require Comment:** The Collect view, among other information allows to
+  attach a comment for each collected point. This parameter indicates whether
+  this comment is mandatory or not.
+  - **Auto Increment House Number:** <img width="40" alt="This is not working as expected" src="https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/bug.jpg?raw=true" /> The Collect view, among other information
+  allows to assign a House Number, which can be whatever number or a sequence of
+  auto increment numbers managed by EpiSample. This parameter indicates if the
+  auto increment feature is enabled.
+  - **Allow to Edit Saved Data:** <img width="40" alt="This is not working as expected" src="https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/bug.jpg?raw=true" /> EpiSample allows to edit census points. Indeed, in the Admin
+  Settings view, there is a parameter called *Edit Census* inside the *User Can
+  Access Main Menu Items* section. It is not clear what is doing this parameter.
+  In fact, if the *Edit Census* parameter is enabled, the *Allow to Edit Saved
+  Data* parameter does not have any impact.
+  - **Device has low quality GPS:** The Collect view, among other information
+  allows to collect the GPS coordinates. In devices that have low GPS quality
+  you may enable this parameter to add a delay while collecting GPS information.
+  Initially, giving more time to the device to collect GPS data increases GPS
+  accuracy.
+  - **Delay (Minute:Second):** If the last parameter is enabled, you can
+  define the duration of the delay while collecting GPS information here. By
+  default it is 30 seconds.
+  <p align="center"><img width="300" alt="Collect Module GPS Delay" src="https://github.com/maxramirez84/EpiSample/blob/master/documentation/images/episample_gps_delay.png?raw=true" /></p>
+
+### Task 5: Select team leader device
+As it was already explained in the Before configuring EpiSample section of
+this page, EpiSample App may be configured as the team leader device os an
+enumerator device. Thus, the Send/Receive module allows the data collection
+team to aggregate all the collected data on the team leader device through Wi-Fi
+direct technology, i.e. without the need for a laptop, Internet or cables. This configuration is done in the Admin Settings view:
+1. Tap the option button from the home view (either the hardware button or the three dots in the upper-right corner, if the device doesn't have a hardware option button). This should bring up a list of items including Admin Settings. Click on Admin Settings.
+2. Scroll down until the Send/Receive Module Setting section:
+  - **Device belongs to team lead:** In the Android device that will be used by
+  the team leader for data aggregation, this parameter must be enabled.
+  - **Turn on and off WiFi automatically:** In order to save device battery,
+  EpiSample allows to work with the Android Wi-Fi feature disabled. If this
+  parameter is enabled, the App will enable the Android Wi-Fi automatically when
+  required (i.e. when transferring data).
+
+### Task 6: Protect administration settings
+Because any user may access initially the Admin Settings view, those critical
+parameters as **GPS Accuracy Thresholds** or **Edit Saved Form** could be
+altered by any field worker. For protecting these settings:
+1. Tap the option button from the home view (either the hardware button or the three dots in the upper-right corner, if the device doesn't have a hardware option button). This should bring up a list of items including Admin Settings. Click on Admin Settings.
+2. Click on Admin Password.
+3. Enter and confirm an administrator password. Thus, any time any user click on
+the Admin Settings button, EpiSample will require a password for opening this
+view.
