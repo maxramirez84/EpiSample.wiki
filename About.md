@@ -38,6 +38,36 @@ or let the team lead choose how many to sample while in the field.
 - Record the date/time of when the sample happened and the total number of
 points included in the sampling frame.
 
+#### Random sampling algorithm used by EpiSample
+
+```java
+// Valid points are those in which the accuracy is better than the defined
+// threshold (See Task 4: Configure Collect module from the How to install page)
+Array points = getAllValidPoints();
+
+// Assing random values to each census point and sort by these values
+assignRandomValues(points);
+sortPoints(points);
+
+// Compute selection parameters
+int pointsToSelect = mainPoints + additionalPoints + alternatePoints;
+int selectionSize = 0;
+if (points.size() > pointsToSelect)
+  selectionSize = pointsToSelect;
+else
+  selectionSize = points.size();
+
+// Make points selection
+for (int i = 0; i < selectionSize; i++) {
+  if (i < mainPoints)
+    points[i].setSelectedAs(MAIN_POINT);
+  else if (i >= mainPoints && i < mainPoints + additionalPoints)
+    points[i].setSelectedAs(ADDITIONAL_POINT);
+  else if (i >= mainPoints + additionalPoints && i < pointsToSelect)
+    points[i].setSelectedAs(ALTERNATE_POINT);
+}
+```
+
 ### F3: Surveying
 - Survey sampled points that were previously captured from the Collect module.
 - Survey points that were imported from a CSV file.
