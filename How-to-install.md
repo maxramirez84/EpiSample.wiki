@@ -7,6 +7,18 @@ ODK Aggregate.
 - Spreadsheets to design questionnaires.
 - ODK 2.0 suite of tools to convert questionnaires to XForms.
 
+## Steps to install and configure EpiSample
+- [ ] Design geographical hierarchy.
+- [ ] Install EpiSample on Android.
+- [ ] Rename Android devices for Wi-Fi Direct communication.
+- [ ] Link device with ODK Aggregate.
+- [ ] Setup interviewer/device information.
+- [ ] Load place name list.
+- [ ] Configure Collect module.
+- [ ] Select team leader device.
+- [ ] Protect administration settings.
+- [ ] Configure Navigate module (setup household survey questionnaire).
+
 ## Before installing EpiSample
 EpiSample allows enumerators to easily select a specific geographic region from
 a list of hundreds or even thousands of place names by traversing through a hierarchical list that starts from the highest geographic level (for example,
