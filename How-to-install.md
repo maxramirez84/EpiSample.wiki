@@ -221,7 +221,10 @@ this page, EpiSample App may be configured as the team leader device os an
 enumerator device. Thus, the Send/Receive module allows the data collection
 team to aggregate all the collected data on the team leader device through Wi-Fi
 direct technology, i.e. without the need for a laptop, Internet or cables. This configuration is done in the Admin Settings view:
-1. Tap the option button from the home view (either the hardware button or the three dots in the upper-right corner, if the device doesn't have a hardware option button). This should bring up a list of items including Admin Settings. Click on Admin Settings.
+1. Tap the option button from the home view (either the hardware button or the
+three dots in the upper-right corner, if the device doesn't have a hardware
+option button). This should bring up a list of items including Admin Settings.
+Click on Admin Settings.
 2. Scroll down until the Send/Receive Module Setting section:
   - **Device belongs to team lead:** In the Android device that will be used by
   the team leader for data aggregation, this parameter must be enabled.
@@ -234,8 +237,74 @@ direct technology, i.e. without the need for a laptop, Internet or cables. This 
 Because any user may access initially the Admin Settings view, those critical
 parameters as **GPS Accuracy Thresholds** or **Edit Saved Form** could be
 altered by any field worker. For protecting these settings:
-1. Tap the option button from the home view (either the hardware button or the three dots in the upper-right corner, if the device doesn't have a hardware option button). This should bring up a list of items including Admin Settings. Click on Admin Settings.
+1. Tap the option button from the home view (either the hardware button or the
+three dots in the upper-right corner, if the device doesn't have a hardware
+option button). This should bring up a list of items including Admin Settings.
+Click on Admin Settings.
 2. Click on Admin Password.
 3. Enter and confirm an administrator password. Thus, any time any user click on
 the Admin Settings button, EpiSample will require a password for opening this
 view.
+
+### Task 7: Configure Navigate module (setup household survey questionnaire)
+As EpiSample is an application built off of [ODK 2.0 tools](https://opendatakit.org/use/2_0_tools/) forms must follow the
+structure of [ODK Tables](https://opendatakit.org/use/2_0_tools/older-versions/september-2014-rev-122/odk-tables-2-0-rev122/).
+
+> Tables is a program that allows you to visualize and edit data, revisiting existing data and syncing it with an ODK Aggregate instance in the cloud. Using Tables as your entry-point to data collection, you will be able to gather data using ODK Survey or ODK Collect, sync it to a server, and have other users download and edit the data on their own devices.
+
+**Note:** EpiSample is an ODK Survey App.
+
+Therefore, ODK forms are more than just a simple XML file describing the
+questionnaire structure. In this case, each data collection instrument is a
+folder containing the following components:
+
+- episample_form
+  - forms
+    - episample_form
+      - formDef.json
+  - definition.csv
+  - properties.csv
+  - tableSpecificDefinitions.js
+
+These kind of instruments may be designed in a different way with the support of
+[Application Designer](https://opendatakit.org/use/2_0_tools/older-versions/june-2016-rev-204/application-designer-rev-204/). It is not the purpose of this section to explain how
+to design a survey for EpiSample. Here it is described how to setup this surveys
+on the EpiSample App. For getting started on how to design these forms, read
+the page Design a questionnaire.
+
+Data collection instruments are located in the following folder in the Android
+device (internal storage or sdcard):
+```
+/episample/survey/tables
+```
+In that folder you may find initially the **census** directory which is the ODK
+2.0 instrument used by EpiSample for collecting geographical points. Of course,
+this instrument follows the structure of ODK Tables too.
+
+For setting the household survey questionnaire in EpiSample follow the next
+steps:
+1. Copy the directory with the ODK 2.0 instrument to the tables folder.
+```
+/episample/survey/tables/episample_form/forms/episample_form/formDef.json
+/episample/survey/tables/episample_form/definition.csv
+/episample/survey/tables/episample_form/properties.csv
+/episample/survey/tables/episample_form/tableSpecificDefinitions.js
+```
+2. Close completely EpiSample if it is opened and open it again for the App to
+scan the tables folder.
+3. Tap the option button from the home view (either the hardware button or the
+three dots in the upper-right corner, if the device doesn't have a hardware
+option button). This should bring up a list of items including Admin Settings.
+Click on Admin Settings.
+4. Introduce the administration password if you already protected the
+administration settings.
+5. Scroll down until the Navigate Module Setting section:
+  - **Choose Form:** Click here to select the form to be used by the Navigate
+  module. If you copied correctly the directory with the ODK 2.0 instrument, it
+  should open a pop-up with the list of instruments available.
+  - **Show filter by place name icon:** The Navigate module allows to filter
+  collected points by type of point (Main points, Additional points, Alternate points, Excluded points, Points not selected and Finalized points. By enabling
+  this option, enumerators will be able to filter by enumeration area.
+  - **Show mark as finalized by friends:** Enumerators can mark points as
+  finalized by a colleague if they find a household which has already been
+  surveyed, and if this parameter is enabled.
