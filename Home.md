@@ -1,4 +1,4 @@
-## Table of contents
+# Table of contents
 1. [About](https://github.com/maxramirez84/EpiSample/wiki/1.-About)
   - [About this documentation](https://github.com/maxramirez84/EpiSample/wiki/1.-About#about-this-documentation)
   - [About EpiSample](https://github.com/maxramirez84/EpiSample/wiki/1.-About#about-episample)
